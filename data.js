@@ -62,7 +62,7 @@ const historyPoints = [
   {
     period: L("عهد عمر بن الخطاب رضي الله عنه", "Under Caliph Umar ibn al-Khattab", "Sous le calife Umar ibn al-Khattab", "欧麦尔·伊本·哈塔卜哈里发时期"),
     title: L("بدايات الإصلاح النقدي", "The first monetary reforms", "Les premières réformes monétaires", "货币改革的开端"),
-    description: L("بدأت الإصلاحات النقدية في عهد الخليفة عمر بن الخطاب رضي الله عنه.", "Monetary reforms began under Caliph Umar ibn al-Khattab.", "Les réformes monétaires commencent sous le calife Umar ibn al-Khattab.", "货币改革始于欧麦尔·伊本·哈塔卜哈里发时期。"),
+    description: L("بدأت الإصلاحات النقدية في عهد الخليفة عمر بن الخطاب رضي الله عنه، وجاء هذا الإصلاح عن طريق تعريب العملات، وخاصة الفلس، عام 18هـ.", "Monetary reforms began under Caliph Umar ibn al-Khattab. They came through the Arabisation of coins, especially the fals, in 18 AH.", "Les réformes monétaires commencent sous le calife Umar ibn al-Khattab. Elles passent par l’arabisation des monnaies, surtout du fals, en l’an 18 de l’hégire.", "货币改革始于欧麦尔·伊本·哈塔卜哈里发时期，伊斯兰历18年通过钱币（尤其是法尔斯）的阿拉伯化得以推行。"),
   },
   {
     period: L("العصر الأموي", "The Umayyad era", "À l’époque omeyyade", "倭马亚时期"),
