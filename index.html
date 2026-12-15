@@ -21,6 +21,14 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-hig
 @media(hover:hover){.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--dark)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
+<style>
+#gate{position:fixed;inset:0;width:100%;height:100%;z-index:300;cursor:pointer;display:none}
+html.pre{overflow:hidden;background:#171613}html.pre #gate{display:block;background:#171613}
+.case{transition:scale 1.5s cubic-bezier(.2,.8,.2,1),rotate 1.5s cubic-bezier(.2,.8,.2,1)}.lead{transition:opacity .9s .35s,translate .9s .35s}
+html.pre .case{scale:.72;rotate:-50deg}html.pre .lead{opacity:0;translate:0 24px}
+</style><script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!location.hash){document.documentElement.classList.add("pre");setTimeout(()=>document.documentElement.classList.remove("pre"),7000)}}catch(e){}</script>
+<canvas id="gate" aria-hidden="true"></canvas>
+
 
 <style>
 header .in{display:flex;align-items:center;gap:12px 32px;padding-block:14px;flex-wrap:wrap}
@@ -124,7 +132,25 @@ footer h2{max-width:16em}footer p{color:var(--soft);font-size:14px;margin-top:8p
 <div id="bar" hidden><img alt=""><div><b></b><small></small></div><button id="pp"></button><button id="next"><svg viewBox="0 0 24 24"><path d="M5 4v16l10-8zM16 4h3v16h-3z"/></svg></button><button id="stop"><svg viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg></button><i></i></div>
 <div id="msg" role="status" hidden></div>
 
-<script src="data.js"></script>
+<script>/* opening: the museum logo starts huge, settles, then opens onto the site. Tap = chime + skip */
+{const H=document.documentElement,gate=document.getElementById("gate");
+if(!H.classList.contains("pre"))gate.remove();else{
+ const g=gate.getContext("2d"),im=new Image();let T0=0,vw,vh,W;
+ const size=()=>{const d=Math.min(2,devicePixelRatio||1);vw=innerWidth;vh=innerHeight;gate.width=vw*d;gate.height=vh*d;g.setTransform(d,0,0,d,0,0);W=Math.min(vw*.76,460)};size();
+ const chime=()=>{try{const A=new(window.AudioContext||window.webkitAudioContext)(),t=A.currentTime,out=A.createGain();out.gain.value=.2;out.connect(A.destination);
+  [[659.25,0],[987.77,.09],[1318.5,.2]].forEach(([f,d])=>{const o=A.createOscillator(),v=A.createGain();o.frequency.value=f;v.gain.setValueAtTime(0,t+d);v.gain.linearRampToValueAtTime(.5,t+d+.015);v.gain.exponentialRampToValueAtTime(.0008,t+d+1.6);o.connect(v);v.connect(out);o.start(t+d);o.stop(t+d+1.7)})}catch(e){}};
+ const draw=s=>{const w=W*s,h=w*im.height/im.width,b=(s-1)/41; /* b: how far the view leans toward the star's corner */
+  const r=g.createRadialGradient(vw/2,vh*.47,0,vw/2,vh*.47,Math.max(vw,vh)*.75);r.addColorStop(0,"#322b1f");r.addColorStop(1,"#12110e");g.fillStyle=r;g.fillRect(0,0,vw,vh);
+  const k=Math.max(0,Math.min(1,b*6)),fx=.5+(63/812-.5)*k,fy=.5+(129/321-.5)*k;g.drawImage(im,vw/2-w*fx,vh*.47-h*fy,w,h)};
+ const step=now=>{if(!gate.isConnected)return;const k=(now-T0)/1000;let s=1;
+  if(k<1.5)s=1+Math.pow(1-Math.max(0,k)/1.5,4)*41;
+  else if(k>2.05){const z=Math.min(1,(k-2.05)/.85);s=1+z*.06;gate.style.opacity=1-z*z*(3-2*z);if(z>.05)H.classList.remove("pre"),gate.style.display="block",gate.style.background="none",gate.style.pointerEvents="none";if(z>=1){gate.remove();return}}
+  draw(s);requestAnimationFrame(step)};
+ im.onload=()=>{T0=performance.now();requestAnimationFrame(step)};im.onerror=()=>{H.classList.remove("pre");gate.remove()};im.src="img/logo-xl.webp";
+ addEventListener("resize",size);
+ gate.addEventListener("pointerdown",()=>{chime();try{navigator.vibrate&&navigator.vibrate([16,60,22])}catch(e){}const n=performance.now();if(T0&&n-T0<2050)T0=n-2050},{once:true});
+}}</script>
+<script src="data.js?v=4ddf4093"></script>
 <script>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 Object.assign(ui,{
