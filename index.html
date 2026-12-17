@@ -150,7 +150,7 @@ if(!H.classList.contains("pre"))gate.remove();else{
  addEventListener("resize",size);
  gate.addEventListener("pointerdown",()=>{chime();try{navigator.vibrate&&navigator.vibrate([16,60,22])}catch(e){}const n=performance.now();if(T0&&n-T0<2050)T0=n-2050},{once:true});
 }}</script>
-<script src="data.js?v=4ddf4093"></script>
+<script src="data.js?v=c6d0d0c8"></script>
 <script>{
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 Object.assign(ui,{
@@ -164,7 +164,7 @@ visitors:{ar:"زوّار حول فاترينة المسكوكات الدائري
 let lang="ar";try{const s=localStorage.getItem("iarts-language");if(languages.some(l=>l.code===s))lang=s}catch{}
 const t=k=>ui[k][lang],IC={play:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>',pause:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'};
 const era={0:"phocas",2:"abd-al-malik",4:"ottoman-mustafa"},name=id=>id==="history"?t("historyTitle"):coins.find(c=>c.id===id).title[lang];
-const silver=c=>c.facts.at(-1).en==="Silver";
+const silver=c=>c.facts.at(-1).en!=="Gold"&&c.id!=="abd-al-malik";
 
 $("#langs").innerHTML=languages.map(l=>`<button data-l="${l.code}" aria-label="${l.label}">${l.short}</button>`).join("");
 $("#ring").innerHTML=coins.map((c,i)=>`<a href="#${c.id}" data-n="${c.id}" style="--a:${i*30+15}deg"><i><img src="img/${c.id}-s.webp" alt="" width="200" height="200"></i></a>`).join("");
@@ -191,7 +191,7 @@ $$(".coin").forEach(a=>here.observe(a));
 /* narration */
 const au=new Audio(),bar=$("#bar"),order=["history",...coins.map(c=>c.id)];let cur=null,tour=false,mt;
 const msg=s=>{const m=$("#msg");m.textContent=s;m.hidden=false;clearTimeout(mt);mt=setTimeout(()=>m.hidden=true,3500)};
-const src=id=>id==="history"?`audio/history/${lang}.mp3`:`audio/${lang}/${id}.mp3`;
+const src=id=>id==="history"?`audio/history/${lang}.mp3`:`audio/${lang}/${id}.mp3${id==="victoria-rupee"?"?v=2":""}`;
 function start(id){cur=id;au.src=src(id);au.play().catch(e=>{if(e.name!=="AbortError"){msg(t("fail"));stop()}});if(tour)$(id==="history"?"#about":"#"+id).scrollIntoView();paint()}
 function stop(){cur=null;tour=false;au.pause();paint()}
 function toggle(){au.paused?au.play().catch(()=>msg(t("fail"))):au.pause()}

@@ -128,8 +128,8 @@ const coins = [
   {
     id: "victoria-rupee",
     title: L("روبية", "Rupee", "Roupie", "卢比"),
-    description: L("روبية الملكة فيكتوريا، عليها دمغة. يورد النص عجمان و1256هـ.", "A Queen Victoria rupee with a countermark; the accompanying record associates it with Ajman and 1256 AH.", "Roupie de la reine Victoria portant une contremarque; la notice la rattache à Ajman et à l’année 1256 de l’Hégire.", "一枚带有戳记的维多利亚女王卢比；资料将其与阿治曼及伊斯兰历1256年联系起来。"),
-    facts: [L("روبية الملكة فيكتوريا (1840م)، عليها دمغة", "Queen Victoria rupee (1840 CE), countermarked", "Roupie de la reine Victoria (1840 apr. J.-C.), contremarquée", "维多利亚女王卢比（公元1840年），带戳记"), L("عجمان", "Ajman", "Ajman", "阿治曼"), L("1256هـ", "1256 AH", "1256 de l’hégire", "伊斯兰历1256年"), L("فضة", "Silver", "Argent", "白银")],
+    description: L("روبية الملكة فيكتوريا لعام 1901م، عليها دمغة «مسقط».", "A Queen Victoria rupee of 1901, countermarked “Muscat”.", "Roupie de la reine Victoria de 1901, portant la contremarque « Mascate ».", "1901年维多利亚女王卢比，带有“马斯喀特”戳记。"),
+    facts: [L("روبية الملكة فيكتوريا (1901م)", "Queen Victoria rupee (1901 CE)", "Roupie de la reine Victoria (1901 apr. J.-C.)", "维多利亚女王卢比（公元1901年）"), L("دمغة مسقط", "Muscat countermark", "Contremarque de Mascate", "马斯喀特戳记"), L("فضة", "Silver", "Argent", "白银")],
   },
   {
     id: "saudi-riyal-1354",
@@ -141,7 +141,7 @@ const coins = [
     id: "saudi-half-qirsh",
     title: L("نصف قرش", "Half Qirsh", "Demi-qirsh", "半皮阿斯特"),
     description: L("نصف قرش من عهد الملك عبد العزيز بن عبد الرحمن آل سعود، مؤرخ بسنة 1356هـ.", "A half qirsh dated 1356 AH, from the reign of King Abdulaziz bin Abdul Rahman Al Saud.", "Demi-qirsh daté de 1356 de l’Hégire, du règne du roi Abdelaziz ben Abderrahman Al Saoud.", "一枚半吉尔什，纪年为伊斯兰历1356年，铸于阿卜杜勒阿齐兹·本·阿卜杜勒拉赫曼·阿勒沙特国王在位时期。"),
-    facts: [L("الملك عبد العزيز بن عبد الرحمن آل سعود (1292–1373هـ)", "King Abdulaziz bin Abdul Rahman Al Saud (1292–1373 AH)", "Roi Abdulaziz ben Abdul Rahman Al Saoud (1292–1373 de l’hégire)", "阿卜杜勒-阿齐兹·本·阿卜杜勒-拉赫曼·阿勒沙特国王（伊斯兰历1292–1373年）"), L("1356هـ", "1356 AH", "1356 de l’hégire", "伊斯兰历1356年"), L("فضة", "Silver", "Argent", "白银")],
+    facts: [L("الملك عبد العزيز بن عبد الرحمن آل سعود (1292–1373هـ)", "King Abdulaziz bin Abdul Rahman Al Saud (1292–1373 AH)", "Roi Abdulaziz ben Abdul Rahman Al Saoud (1292–1373 de l’hégire)", "阿卜杜勒-阿齐兹·本·阿卜杜勒-拉赫曼·阿勒沙特国王（伊斯兰历1292–1373年）"), L("1356هـ", "1356 AH", "1356 de l’hégire", "伊斯兰历1356年"), L("نحاس ونيكل", "Copper-nickel", "Cupronickel", "铜镍合金")],
   },
   {
     id: "saudi-pound",
